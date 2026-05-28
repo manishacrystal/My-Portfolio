@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download, Github, Linkedin } from "lucide-react";
+import { BriefcaseBusiness, Download, GitBranch } from "lucide-react";
 import { profile } from "@/lib/portfolio-data";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -46,12 +46,12 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <Button asChild variant="ghost" size="icon" className="hidden sm:inline-flex" aria-label="GitHub">
             <a href={profile.github} target="_blank" rel="noreferrer">
-              <Github className="h-4 w-4" />
+              <GitBranch className="h-4 w-4" />
             </a>
           </Button>
           <Button asChild variant="ghost" size="icon" className="hidden sm:inline-flex" aria-label="LinkedIn">
             <a href={profile.linkedin} target="_blank" rel="noreferrer">
-              <Linkedin className="h-4 w-4" />
+              <BriefcaseBusiness className="h-4 w-4" />
             </a>
           </Button>
           <ThemeToggle />

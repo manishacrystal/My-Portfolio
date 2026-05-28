@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download, Github, Linkedin, MapPin, Play, ShieldCheck } from "lucide-react";
+import { BriefcaseBusiness, Download, GitBranch, MapPin, Play, ShieldCheck } from "lucide-react";
 import { profile, heroStats, typingPhrases } from "@/lib/portfolio-data";
 import { Button } from "@/components/ui/button";
 import { AnimatedCounter } from "@/components/animated-counter";
@@ -65,13 +65,13 @@ export function Hero() {
             </Button>
             <Button asChild variant="secondary" size="lg">
               <a href={profile.github} target="_blank" rel="noreferrer">
-                <Github className="h-5 w-5" />
+                <GitBranch className="h-5 w-5" />
                 GitHub
               </a>
             </Button>
             <Button asChild variant="secondary" size="lg">
               <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                <Linkedin className="h-5 w-5" />
+                <BriefcaseBusiness className="h-5 w-5" />
                 LinkedIn
               </a>
             </Button>

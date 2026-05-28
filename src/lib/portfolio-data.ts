@@ -8,8 +8,6 @@ import {
   Cpu,
   Database,
   GitBranch,
-  Github,
-  Linkedin,
   Mail,
   Network,
   Rocket,
@@ -226,8 +224,8 @@ export const achievements = [
 ];
 
 export const socials = [
-  { label: "GitHub", href: profile.github, icon: Github },
-  { label: "LinkedIn", href: profile.linkedin, icon: Linkedin },
+  { label: "GitHub", href: profile.github, icon: GitBranch },
+  { label: "LinkedIn", href: profile.linkedin, icon: Network },
   { label: "Email", href: `mailto:${profile.email}`, icon: Mail },
   { label: "Pune, India", href: "#contact", icon: BriefcaseBusiness },
   { label: "Enterprise Automation", href: "#experience", icon: Cpu },

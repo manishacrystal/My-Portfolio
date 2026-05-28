@@ -1,4 +1,4 @@
-import dynamic from "next/dynamic";
+import { BackgroundLayer } from "@/components/background-layer";
 import { CursorGlow } from "@/components/cursor-glow";
 import { Hero } from "@/components/hero";
 import { Navbar } from "@/components/nav";
@@ -14,16 +14,12 @@ import {
   SkillsSection,
 } from "@/components/sections";
 
-const ThreeBackground = dynamic(() => import("@/components/three-background").then((mod) => mod.ThreeBackground), {
-  ssr: false,
-});
-
 export default function Home() {
   return (
     <SmoothScroll>
       <ScrollProgress />
       <CursorGlow />
-      <ThreeBackground />
+      <BackgroundLayer />
       <Navbar />
       <main className="relative z-10">
         <Hero />

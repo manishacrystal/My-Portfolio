@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, ExternalLink, Github, Mail, Radar, ScanLine, Send } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ExternalLink, GitBranch, Radar, ScanLine, Send } from "lucide-react";
 import { AnimatedCounter } from "@/components/animated-counter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -251,7 +251,7 @@ export function ProjectsSection() {
                 </Button>
                 <Button asChild variant="ghost" size="sm">
                   <a href={profile.github} target="_blank" rel="noreferrer">
-                    <Github className="h-4 w-4" />
+                    <GitBranch className="h-4 w-4" />
                     GitHub
                   </a>
                 </Button>
