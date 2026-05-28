@@ -30,3 +30,7 @@ pnpm-debug.log*
 Thumbs.db
 .idea/
 .vscode/
+
+# local source copy of published resume
+/Manisha_Dungdung_Resume.pdf
+/Downloads/

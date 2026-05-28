@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, ExternalLink, GitBranch, Radar, ScanLine, Send } from "lucide-react";
+import { type FormEvent, useState } from "react";
+import { ArrowUpRight, AlertCircle, CheckCircle2, GitBranch, Loader2, Radar, ScanLine, Send } from "lucide-react";
 import { AnimatedCounter } from "@/components/animated-counter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -243,12 +244,6 @@ export function ProjectsSection() {
                 ))}
               </div>
               <div className="relative mt-8 flex flex-wrap gap-3">
-                <Button asChild variant="secondary" size="sm">
-                  <a href="#contact">
-                    <ExternalLink className="h-4 w-4" />
-                    Live Demo
-                  </a>
-                </Button>
                 <Button asChild variant="ghost" size="sm">
                   <a href={profile.github} target="_blank" rel="noreferrer">
                     <GitBranch className="h-4 w-4" />
@@ -288,6 +283,49 @@ export function AchievementsSection() {
 }
 
 export function ContactSection() {
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [message, setMessage] = useState("Share your opportunity or collaboration note. It will be sent directly to Manisha.");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus("loading");
+    setMessage("Sending your message...");
+
+    const formData = new FormData(event.currentTarget);
+    const payload = {
+      name: String(formData.get("name") ?? "").trim(),
+      email: String(formData.get("email") ?? "").trim(),
+      subject: String(formData.get("subject") ?? "").trim(),
+      message: String(formData.get("message") ?? "").trim(),
+    };
+
+    if (!payload.name || !payload.email || !payload.subject || !payload.message) {
+      setStatus("error");
+      setMessage("Please fill in every field before sending.");
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = (await response.json()) as { ok?: boolean; error?: string };
+
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error ?? "Unable to send message right now.");
+      }
+
+      event.currentTarget.reset();
+      setStatus("success");
+      setMessage("Message sent successfully. Thank you for reaching out.");
+    } catch (error) {
+      setStatus("error");
+      setMessage(error instanceof Error ? error.message : "Unable to send message right now.");
+    }
+  }
+
   return (
     <SectionShell id="contact" eyebrow="Contact" title="Ready for enterprise automation, backend systems, and product engineering conversations.">
       <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
@@ -313,27 +351,31 @@ export function ContactSection() {
           {...reveal}
           transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }}
           className="premium-border rounded-[8px]"
-          action={`mailto:${profile.email}`}
+          onSubmit={handleSubmit}
         >
           <Card className="p-6 sm:p-8">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Input aria-label="Name" placeholder="Name" name="name" />
-              <Input aria-label="Email" placeholder="Email" name="email" type="email" />
+              <Input aria-label="Name" placeholder="Name" name="name" autoComplete="name" required />
+              <Input aria-label="Email" placeholder="Email" name="email" type="email" autoComplete="email" required />
             </div>
             <div className="mt-4">
-              <Input aria-label="Subject" placeholder="Subject" name="subject" />
+              <Input aria-label="Subject" placeholder="Subject" name="subject" required />
             </div>
             <div className="mt-4">
-              <Textarea aria-label="Message" placeholder="Message" name="message" />
+              <Textarea aria-label="Message" placeholder="Message" name="message" required />
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-              <p className="flex items-center gap-2 text-sm text-[var(--muted)]">
-                <CheckCircle2 className="h-4 w-4 text-[var(--accent)]" />
-                Placeholder contact details are ready to replace.
+              <p className="flex items-center gap-2 text-sm text-[var(--muted)]" aria-live="polite">
+                {status === "error" ? (
+                  <AlertCircle className="h-4 w-4 text-[var(--danger)]" />
+                ) : (
+                  <CheckCircle2 className="h-4 w-4 text-[var(--accent)]" />
+                )}
+                {message}
               </p>
-              <Button type="submit">
-                <Send className="h-4 w-4" />
-                Send Message
+              <Button type="submit" disabled={status === "loading"}>
+                {status === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                {status === "loading" ? "Sending..." : "Send Message"}
               </Button>
             </div>
           </Card>

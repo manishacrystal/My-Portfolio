@@ -24,10 +24,10 @@ export const profile = {
   location: "Pune, India",
   tagline:
     "Building reliable automation systems, scalable software solutions, and modern engineering workflows.",
-  email: "manisha.dungdung@example.com",
-  github: "https://github.com/manisha-dungdung",
-  linkedin: "https://www.linkedin.com/in/manisha-dungdung",
-  resume: "/Manisha-Dungdung-Resume.pdf",
+  email: "manishacelina20@gmail.com",
+  github: "https://github.com/manishacrystal",
+  linkedin: "https://www.linkedin.com/in/manisha-dungdung-2637ab238/",
+  resume: "/Manisha_Dungdung_Resume.pdf",
 };
 
 export const typingPhrases = [
@@ -71,7 +71,7 @@ export const experience = {
   company: "NICE",
   role: "Associate Software Developer",
   location: "Pune, India",
-  period: "Current",
+  period: "Feb 2025 - Present",
   summary:
     "Working across enterprise application quality, Playwright automation, accessibility validation, localization, CI workflows, and production support for widget-based software experiences.",
   metrics: [
